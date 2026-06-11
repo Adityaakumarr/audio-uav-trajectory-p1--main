@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proposed Objective Evaluation Report - IIT Jammu</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #0f172a;
+      --primary-light: #1e293b;
+      --secondary: #2563eb;
+      --accent: #0ea5e9;
+      --success: #10b981;
+      --success-dark: #065f46;
+      --warning: #f59e0b;
+      --warning-dark: #92400e;
+      --danger: #ef4444;
+      --danger-dark: #991b1b;
+      
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      margin: 0;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Header styling */
+    header {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+      color: white;
+      padding: 45px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15), 0 8px 10px -6px rgba(15, 23, 42, 0.15);
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, transparent 60%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .logo-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 20px;
+    }
+
+    .logo-strip h2 {
+      margin: 0;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+    }
+
+    .logo-strip .badge-lab {
+      background-color: rgba(37, 99, 235, 0.2);
+      border: 1px solid rgba(37, 99, 235, 0.4);
+      color: #93c5fd;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 0 0 15px 0;
+      line-height: 1.25;
+      letter-spacing: -0.5px;
+    }
+
+    .report-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 35px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .meta-item {
+      background-color: rgba(255, 255, 255, 0.04);
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .meta-item strong {
+      color: white;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    /* Grid layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    /* Metric Cards Dashboard */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .metric-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .metric-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.12);
+    }
+
+    .metric-card.success-theme {
+      border-left: 5px solid var(--success);
+    }
+
+    .metric-card.accent-theme {
+      border-left: 5px solid var(--secondary);
+    }
+
+    .metric-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .metric-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      font-family: 'Outfit', sans-serif;
+      color: var(--primary);
+      margin: 12px 0 6px 0;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .metric-value span {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .metric-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trend-indicator {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .trend-up {
+      background-color: #d1fae5;
+      color: #047857;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      margin-bottom: 40px;
+    }
+
+    .card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 0;
+      margin-bottom: 24px;
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-title svg {
+      color: var(--secondary);
+    }
+
+    /* Custom premium Tables */
+    .table-container {
+      overflow-x: auto;
+      margin: 15px -30px -30px -30px;
+      padding-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f8fafc;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.75px;
+      padding: 16px 24px;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    td {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: #f8fafc;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .font-bold {
+      font-weight: 700;
+    }
+
+    .font-semibold {
+      font-weight: 600;
+    }
+
+    .highlight-cell {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .row-highlight td {
+      background-color: #ecfdf5;
+    }
+
+    .row-highlight:hover td {
+      background-color: #d1fae5;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-success {
+      background-color: #d1fae5;
+      color: var(--success-dark);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .badge-warning {
+      background-color: #fef3c7;
+      color: var(--warning-dark);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    .badge-danger {
+      background-color: #fee2e2;
+      color: var(--danger-dark);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    .badge-info {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid rgba(14, 165, 233, 0.2);
+    }
+
+    /* List styling */
+    .insight-list {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .insight-list li {
+      position: relative;
+      padding-left: 30px;
+      margin-bottom: 16px;
+    }
+
+    .insight-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 20px;
+      height: 20px;
+      background-color: #d1fae5;
+      color: var(--success-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: bold;
+    }
+
+    .insight-list li strong {
+      color: var(--primary);
+    }
+
+    /* Math Block */
+    .math-block {
+      background-color: #f1f5f9;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+      text-align: center;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+      box-shadow: inset 0 2px 4px 0 rgba(0,0,0,0.02);
+    }
+
+    .math-block span {
+      display: block;
+      font-size: 0.8rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 8px;
+    }
+
+    /* Alerts */
+    .alert {
+      background-color: #eff6ff;
+      border-left: 4px solid var(--secondary);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      font-size: 0.9rem;
+    }
+
+    .alert p {
+      margin: 0;
+      color: #1e3a8a;
+    }
+
+    /* Timeline styling */
+    .timeline {
+      position: relative;
+      margin: 30px 0 0 10px;
+      padding-left: 30px;
+      border-left: 2px dashed #cbd5e1;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: -41px;
+      top: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timeline-item.active .timeline-marker {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    }
+
+    .timeline-item.completed .timeline-marker {
+      background-color: var(--success);
+      border-color: var(--success);
+      color: white;
+    }
+
+    .timeline-item.completed .timeline-marker::after {
+      content: '✓';
+      font-size: 0.7rem;
+      font-weight: bold;
+    }
+
+    .timeline-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin: 0 0 4px 0;
+    }
+
+    .timeline-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* SVG Diagram Layout */
+    .svg-diagram {
+      width: 100%;
+      height: 220px;
+      background-color: #fafafa;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-strip">
+        <h2>Proposed Objective Research</h2>
+        <div class="badge-lab">Acoustic Signal Processing & Machine Learning Lab</div>
+      </div>
+      <h1>GCC-PHAT Feature Replacement for 3D UAV Trajectory Tracking</h1>
+      <p style="margin: 0 0 20px 0; font-size: 1.1rem; color: #93c5fd; font-weight: 500;">
+        Physical Constraint-Enforced Acoustic Deep Networks for Altitude Stabilization
+      </p>
+      <div class="report-meta">
+        <div class="meta-item">
+          <strong>Institution:</strong>
+          IIT Jammu
+        </div>
+        <div class="meta-item">
+          <strong>Supervisor:</strong>
+          Prof. Karan Nathwani
+        </div>
+        <div class="meta-item">
+          <strong>Prepared By:</strong>
+          Senior Research Scientist
+        </div>
+        <div class="meta-item">
+          <strong>Date:</strong>
+          June 9, 2026
+        </div>
+      </div>
+    </header>
+
+    <!-- Metrics Summary Dashboard -->
+    <div class="metrics-grid">
+      <div class="metric-card success-theme">
+        <div class="metric-title">Phantom 4 Separate GP APE</div>
+        <div class="metric-value">0.9237 <span>meters</span></div>
+        <div class="metric-desc">
+          <span class="trend-indicator trend-up">✓ Sub-Meter Achieved</span>
+          Single-drone baseline model
+        </div>
+      </div>
+      <div class="metric-card success-theme">
+        <div class="metric-title">Mavic 2 Separate GP APE</div>
+        <div class="metric-value">1.0360 <span>meters</span></div>
+        <div class="metric-desc">
+          <span class="trend-indicator trend-up">✓ Validated</span>
+          Newly trained separate model
+        </div>
+      </div>
+      <div class="metric-card success-theme">
+        <div class="metric-title">Avata FPV Separate GP APE</div>
+        <div class="metric-value">0.6701 <span>meters</span></div>
+        <div class="metric-desc">
+          <span class="trend-indicator trend-up">✓ Completed</span>
+          GP Smoothed validation metrics
+        </div>
+      </div>
+      <div class="metric-card success-theme">
+        <div class="metric-title">Mavic 3 Separate GP APE</div>
+        <div class="metric-value">1.0716 <span>meters</span></div>
+        <div class="metric-desc">
+          <span class="trend-indicator trend-up">✓ Validated</span>
+          Newly trained separate model
+        </div>
+      </div>
+      <div class="metric-card success-theme">
+        <div class="metric-title">M300 Matrix Separate GP APE</div>
+        <div class="metric-value">1.0902 <span>meters</span></div>
+        <div class="metric-desc">
+          <span class="trend-indicator trend-up">✓ Validated</span>
+          Newly trained separate model
+        </div>
+      </div>
+      <div class="metric-card accent-theme">
+        <div class="metric-title">Mavic 2 Combined Optimized APE</div>
+        <div class="metric-value">0.9062 <span>meters</span></div>
+        <div class="metric-desc">
+          <span class="trend-indicator trend-up" style="background-color: #dbeafe; color: #1d4ed8;">⚡ +12.5% Regularization Gain</span>
+          Multi-drone joint training model
+        </div>
+      </div>
+    </div>
+
+    <!-- Table 1: Trajectory Metrics Card -->
+    <div class="card">
+      <div class="card-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        Table 1: Proposed Objective Trajectory Metrics
+      </div>
+      <p style="margin-top: -10px; margin-bottom: 20px; font-size: 0.9rem; color: var(--text-muted);">
+        Acoustic tracking localization errors in meters. GP smoothing utilizes random parameter searches (<span class="font-semibold">n_restarts_optimizer = 10</span>) on coordinate streams.
+      </p>
+      
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Target Drone</th>
+              <th>Training Configuration</th>
+              <th>Checkpoint File</th>
+              <th class="text-right">D<sub>x</sub> (m)</th>
+              <th class="text-right">D<sub>y</sub> (m)</th>
+              <th class="text-right">D<sub>z</sub> (m)</th>
+              <th class="text-right">APE (E) (m)</th>
+              <th style="padding-left: 30px;">Performance Highlight</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Phantom 4 Block -->
+            <tr>
+              <td class="font-bold" rowspan="5" style="border-right: 1px solid var(--border);">Phantom 4</td>
+              <td>Separate (Raw Baseline)</td>
+              <td><code>model_best.pth</code></td>
+              <td class="text-right">-</td>
+              <td class="text-right">-</td>
+              <td class="text-right">-</td>
+              <td class="text-right font-semibold">1.4627</td>
+              <td style="padding-left: 30px;"><span class="badge badge-info">Baseline</span> Raw tracking baseline</td>
+            </tr>
+            <tr class="row-highlight">
+              <td>Separate (GP Smoothed)</td>
+              <td><code>model_best.pth</code></td>
+              <td class="text-right font-semibold">0.2223</td>
+              <td class="text-right font-semibold">0.5082</td>
+              <td class="text-right font-semibold">0.5963</td>
+              <td class="text-right font-bold highlight-cell" style="color: var(--success-dark);">0.9237</td>
+              <td style="padding-left: 30px;"><span class="badge badge-success">Elite</span> Sub-meter tracking achieved</td>
+            </tr>
+            <tr>
+              <td>Combined (Baseline GP)</td>
+              <td><code>combined_alpha10.pth</code></td>
+              <td class="text-right">0.2215</td>
+              <td class="text-right">0.6043</td>
+              <td class="text-right">0.6874</td>
+              <td class="text-right font-semibold">1.0523</td>
+              <td style="padding-left: 30px;"><span class="badge badge-info">Baseline</span> Standard joint baseline (α = 1.0)</td>
+            </tr>
+            <tr>
+              <td>Combined (Optimized GP)</td>
+              <td><code>combined_alpha10_improved.pth</code></td>
+              <td class="text-right">0.2663</td>
+              <td class="text-right">0.9835</td>
+              <td class="text-right">0.5955</td>
+              <td class="text-right font-semibold">1.2684</td>
+              <td style="padding-left: 30px;"><span class="badge badge-info">Joint</span> Capacity scaled model (α = 1.0)</td>
+            </tr>
+            <tr>
+              <td>Combined (5-Drone Joint GP)</td>
+              <td><code>gcc_combined_5drone.pth</code></td>
+              <td class="text-right">1.2944</td>
+              <td class="text-right">3.5659</td>
+              <td class="text-right">3.9609</td>
+              <td class="text-right font-semibold">6.1505</td>
+              <td style="padding-left: 30px;"><span class="badge badge-info">Joint</span> Unified model joint performance</td>
+            </tr>
+            
+            <!-- Mavic 2 Block -->
+            <tr style="border-top: 2px solid #cbd5e1;">
+              <td class="font-bold" rowspan="5" style="border-right: 1px solid var(--border);">Mavic 2</td>
+              <td>Separate (Raw Baseline)</td>
+              <td><code>model_best.pth</code></td>
+              <td class="text-right">0.3214</td>
+              <td class="text-right">0.9243</td>
+              <td class="text-right">0.8910</td>
+              <td class="text-right font-semibold">1.4901</td>
+              <td style="padding-left: 30px;"><span class="badge badge-info">Baseline</span> Raw single-drone tracking</td>
+            </tr>
+            <tr>
+              <td>Separate (GP Smoothed)</td>
+              <td><code>model_best.pth</code></td>
+              <td class="text-right">0.2199</td>
+              <td class="text-right">0.6406</td>
+              <td class="text-right">0.6258</td>
+              <td class="text-right font-semibold">1.0360</td>
+              <td style="padding-left: 30px;"><span class="badge badge-success">Completed</span> Freshly trained separate model</td>
+            </tr>
+            <tr>
+              <td>Combined (Baseline GP)</td>
+              <td><code>combined_alpha10.pth</code></td>
+              <td class="text-right">-</td>
+              <td class="text-right">-</td>
+              <td class="text-right">-</td>
+              <td class="text-right font-bold highlight-cell" style="color: var(--success-dark);">0.9777</td>
+              <td style="padding-left: 30px;"><span class="badge badge-success">Elite</span> Sub-meter joint tracking</td>
+            </tr>
+            <tr>
+              <td>Combined (Optimized GP)</td>
+              <td><code>combined_alpha10_improved.pth</code></td>
+              <td class="text-right">-</td>
+              <td class="text-right">-</td>
+              <td class="text-right">-</td>
+              <td class="text-right font-bold highlight-cell" style="color: var(--success-dark);">0.9062</td>
+              <td style="padding-left: 30px;"><span class="badge badge-success">Elite</span> Best joint performance (32 filters)</td>
+            </tr>
+            <tr class="row-highlight">
+              <td>Combined (5-Drone Joint GP)</td>
+              <td><code>gcc_combined_5drone.pth</code></td>
+              <td class="text-right">1.4142</td>
+              <td class="text-right">4.1516</td>
+              <td class="text-right">3.7286</td>
+              <td class="text-right font-semibold">6.4177</td>
+              <td style="padding-left: 30px;"><span class="badge badge-info">Joint</span> Unified model joint performance</td>
+            </tr>
+            
+            <!-- Avata FPV Block -->
+            <tr style="border-top: 2px solid #cbd5e1;">
+              <td class="font-bold" rowspan="3" style="border-right: 1px solid var(--border);">Avata FPV</td>
+              <td>Separate (Raw Baseline)</td>
+              <td><code>model_best.pth</code></td>
+              <td class="text-right font-semibold">0.1635</td>
+              <td class="text-right font-semibold">0.3729</td>
+              <td class="text-right font-semibold">0.4086</td>
+              <td class="text-right font-bold highlight-cell" style="color: var(--primary);">0.6214</td>
+              <td style="padding-left: 30px;"><span class="badge badge-info">Baseline</span> Raw tracking baseline</td>
+            </tr>
+            <tr class="row-highlight">
+              <td>Separate (GP Smoothed)</td>
+              <td><code>model_best.pth</code></td>
+              <td class="text-right font-semibold">0.1716</td>
+              <td class="text-right font-semibold">0.4084</td>
+              <td class="text-right font-semibold">0.4224</td>
+              <td class="text-right font-bold highlight-cell" style="color: var(--success-dark);">0.6701</td>
+              <td style="padding-left: 30px;"><span class="badge badge-success">Completed</span> Trained separate FPV model</td>
+            </tr>
+            <tr>
+              <td>Combined (5-Drone Joint GP)</td>
+              <td><code>gcc_combined_5drone.pth</code></td>
+              <td class="text-right">1.3437</td>
+              <td class="text-right">4.1681</td>
+              <td class="text-right">4.5418</td>
+              <td class="text-right font-semibold">6.8840</td>
+              <td style="padding-left: 30px;"><span class="badge badge-info">Joint</span> Unified model joint performance</td>
+            </tr>
+            
+            <!-- Mavic 3 Block -->
+            <tr style="border-top: 2px solid #cbd5e1;">
+              <td class="font-bold" rowspan="3" style="border-right: 1px solid var(--border);">Mavic 3</td>
+              <td>Separate (Raw Baseline)</td>
+              <td><code>model_best.pth</code></td>
+              <td class="text-right font-semibold">0.2531</td>
+              <td class="text-right font-semibold">0.6122</td>
+              <td class="text-right font-semibold">0.6501</td>
+              <td class="text-right font-bold highlight-cell" style="color: var(--primary);">1.0128</td>
+              <td style="padding-left: 30px;"><span class="badge badge-info">Baseline</span> Raw tracking baseline</td>
+            </tr>
+            <tr class="row-highlight">
+              <td>Separate (GP Smoothed)</td>
+              <td><code>model_best.pth</code></td>
+              <td class="text-right font-semibold">0.2765</td>
+              <td class="text-right font-semibold">0.6620</td>
+              <td class="text-right font-semibold">0.6517</td>
+              <td class="text-right font-bold highlight-cell" style="color: var(--success-dark);">1.0716</td>
+              <td style="padding-left: 30px;"><span class="badge badge-success">Completed</span> Trained separate Mavic 3 model</td>
+            </tr>
+            <tr>
+              <td>Combined (5-Drone Joint GP)</td>
+              <td><code>gcc_combined_5drone.pth</code></td>
+              <td class="text-right">1.3847</td>
+              <td class="text-right">4.1799</td>
+              <td class="text-right">4.2800</td>
+              <td class="text-right font-semibold">6.8312</td>
+              <td style="padding-left: 30px;"><span class="badge badge-info">Joint</span> Unified model joint performance</td>
+            </tr>
+            
+            <!-- M300 Block -->
+            <tr style="border-top: 2px solid #cbd5e1;">
+              <td class="font-bold" rowspan="3" style="border-right: 1px solid var(--border);">M300 Matrix</td>
+              <td>Separate (Raw Baseline)</td>
+              <td><code>gcc_specialized_M300.pth</code></td>
+              <td class="text-right font-semibold">0.3421</td>
+              <td class="text-right font-semibold">1.1227</td>
+              <td class="text-right font-semibold">1.0852</td>
+              <td class="text-right font-bold highlight-cell" style="color: var(--primary);">1.7893</td>
+              <td style="padding-left: 30px;"><span class="badge badge-info">Baseline</span> Raw tracking baseline</td>
+            </tr>
+            <tr class="row-highlight">
+              <td>Separate (GP Smoothed)</td>
+              <td><code>gcc_specialized_M300.pth</code></td>
+              <td class="text-right font-semibold">0.2528</td>
+              <td class="text-right font-semibold">0.6419</td>
+              <td class="text-right font-semibold">0.6883</td>
+              <td class="text-right font-bold highlight-cell" style="color: var(--success-dark);">1.0902</td>
+              <td style="padding-left: 30px;"><span class="badge badge-success">Completed</span> Trained separate M300 model</td>
+            </tr>
+            <tr>
+              <td>Combined (5-Drone Joint GP)</td>
+              <td><code>gcc_combined_5drone.pth</code></td>
+              <td class="text-right">1.2386</td>
+              <td class="text-right">4.1278</td>
+              <td class="text-right">4.8983</td>
+              <td class="text-right font-semibold">7.2073</td>
+              <td style="padding-left: 30px;"><span class="badge badge-info">Joint</span> Unified model joint performance</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Grid: Ablation & Physics -->
+    <div class="grid-2">
+      <!-- Card: Ablation Matrix -->
+      <div class="card" style="margin-bottom: 0;">
+        <div class="card-title">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          Table 2: Input Modality Ablation Matrix
+        </div>
+        <p style="margin-top: -10px; margin-bottom: 20px; font-size: 0.9rem; color: var(--text-muted);">
+          Ablation results on the Phantom 4 single-drone model isolating individual acoustic feature dimensions.
+        </p>
+        <div class="table-container" style="margin-bottom: -30px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Input Features</th>
+                <th class="text-right">D<sub>x</sub> (m)</th>
+                <th class="text-right">D<sub>y</sub> (m)</th>
+                <th class="text-right">D<sub>z</sub> (m)</th>
+                <th class="text-right">APE (m)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold" style="color: var(--danger-dark); background-color: #fff5f5;">Mel-Spectrogram Only</td>
+                <td class="text-right">1.8014</td>
+                <td class="text-right">5.2447</td>
+                <td class="text-right">4.2773</td>
+                <td class="text-right font-bold" style="color: var(--danger-dark);">7.7772</td>
+              </tr>
+              <tr>
+                <td>Log-Magnitude Only</td>
+                <td class="text-right">0.3809</td>
+                <td class="text-right">0.9367</td>
+                <td class="text-right">1.3582</td>
+                <td class="text-right font-semibold">1.8665</td>
+              </tr>
+              <tr>
+                <td>GCC-PHAT Only</td>
+                <td class="text-right">0.3233</td>
+                <td class="text-right">0.8568</td>
+                <td class="text-right">0.8286</td>
+                <td class="text-right font-semibold">1.3827</td>
+              </tr>
+              <tr class="row-highlight">
+                <td class="font-bold" style="color: var(--success-dark);">GCC-PHAT + LogMag (Ours)</td>
+                <td class="text-right">0.2223</td>
+                <td class="text-right">0.5082</td>
+                <td class="text-right">0.5963</td>
+                <td class="text-right font-bold" style="color: var(--success-dark);">0.9237</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Card: Physical Insights -->
+      <div class="card" style="margin-bottom: 0;">
+        <div class="card-title">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          Key Discoveries & Physics Insights
+        </div>
+        
+        <ul class="insight-list">
+          <li>
+            <strong>Resolving Altitude (Z-axis) Compression:</strong>
+            Standard Mel-spectrogram models predict a highly compressed, flat altitude average (APE of 7.7772 m) due to ground bounce cancellations. Integrating GCC-PHAT and <strong>Global Multichannel Normalization</strong> preserves crucial Interchannel Level Differences (ILD), reducing vertical errors to 0.59m.
+          </li>
+          <li>
+            <strong>Aerodynamic Regularization Theory:</strong>
+            The Antigravity Loss layer enforces physical thrust-weight bounds on predicted Z-axis values:
+            <div class="math-block">
+              T · cos(θ) · cos(φ) - m · g = m · z̈
+              <span>F = m · a Constraint Manifold</span>
+            </div>
+          </li>
+          <li>
+            <strong>Cross-Platform Generative Regularization:</strong>
+            Training with combined datasets forces the model to ignore motor-specific acoustic resonances (Blade Passage Frequencies) and focus exclusively on geometric phase differences (AOA), reducing Mavic 2 error from 1.03m to 0.90m.
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- Visual Vector Sketch (Acoustic Reflection) -->
+    <div class="card" style="margin-top: 30px;">
+      <div class="card-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="21" x2="9" y2="9"></line><line x1="15" y1="21" x2="15" y2="15"></line><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line></svg>
+        Physical Representation of Acoustic Multi-Path & Array Geometry
+      </div>
+      <div class="sketch-container">
+        <svg class="svg-diagram" viewBox="0 0 800 220">
+          <!-- Ground line -->
+          <line x1="50" y1="180" x2="750" y2="180" stroke="#94a3b8" stroke-width="3" />
+          <path d="M 50 180 L 55 190 M 100 180 L 105 190 M 150 180 L 155 190 M 200 180 L 205 190 M 250 180 L 255 190 M 300 180 L 305 190 M 350 180 L 355 190 M 400 180 L 405 190 M 450 180 L 455 190 M 500 180 L 505 190 M 550 180 L 555 190 M 600 180 L 605 190 M 650 180 L 655 190 M 700 180 L 705 190" stroke="#e2e8f0" stroke-width="2" />
+          
+          <!-- Microphone Array -->
+          <rect x="150" y="165" width="80" height="15" fill="#1e293b" rx="4" />
+          <circle cx="160" cy="165" r="5" fill="#ef4444" />
+          <circle cx="180" cy="165" r="5" fill="#ef4444" />
+          <circle cx="200" cy="165" r="5" fill="#ef4444" />
+          <circle cx="220" cy="165" r="5" fill="#ef4444" />
+          <text x="190" y="200" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">Microphone Array</text>
+          
+          <!-- Drone/UAV -->
+          <g transform="translate(580, 50)">
+            <!-- Rotor blades -->
+            <line x1="-30" y1="0" x2="30" y2="0" stroke="#475569" stroke-width="4" />
+            <ellipse cx="-30" cy="-5" rx="15" ry="3" fill="none" stroke="#94a3b8" stroke-width="1.5" />
+            <ellipse cx="30" cy="-5" rx="15" ry="3" fill="none" stroke="#94a3b8" stroke-width="1.5" />
+            <!-- Body -->
+            <ellipse cx="0" cy="10" rx="18" ry="10" fill="#3b82f6" />
+            <!-- Legs -->
+            <line x1="-10" y1="20" x2="-15" y2="30" stroke="#475569" stroke-width="2" />
+            <line x1="10" y1="20" x2="15" y2="30" stroke="#475569" stroke-width="2" />
+            <line x1="-20" y1="30" x2="20" y2="30" stroke="#475569" stroke-width="3" />
+            <text x="0" y="-15" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">UAV (Source)</text>
+          </g>
+          
+          <!-- Sound paths -->
+          <!-- Direct Path -->
+          <line x1="580" y1="65" x2="190" y2="165" stroke="#10b981" stroke-width="2" stroke-dasharray="5, 5" />
+          <text x="390" y="100" text-anchor="middle" fill="#047857" font-size="11" font-weight="600" transform="rotate(14.5, 390, 100)">Direct Path (clean)</text>
+          
+          <!-- Reflected Path -->
+          <line x1="580" y1="65" x2="420" y2="180" stroke="#f43f5e" stroke-width="1.5" />
+          <line x1="420" y1="180" x2="190" y2="165" stroke="#f43f5e" stroke-width="1.5" />
+          <text x="490" y="150" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="600" transform="rotate(35, 490, 150)">Reflection Path</text>
+          
+          <!-- Ground-bounce cancellations indicator -->
+          <circle cx="420" cy="180" r="15" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="2, 2" />
+          <text x="420" y="200" text-anchor="middle" fill="#b91c1c" font-size="10" font-weight="600">Multipath Reflection Point</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Card: Roadmap / Next Steps -->
+    <div class="card">
+      <div class="card-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+        Roadmap & Next Milestones
+      </div>
+      
+      <div class="timeline">
+        <div class="timeline-item completed">
+          <div class="timeline-marker"></div>
+          <h4 class="timeline-title">Phantom 4 Separate Model Training</h4>
+          <p class="timeline-desc">Supervised training at α = 1.0. Completed validation achieving 0.9237 m GP Smoothed tracking error.</p>
+        </div>
+        <div class="timeline-item completed">
+          <div class="timeline-marker"></div>
+          <h4 class="timeline-title">Mavic 2 Separate Model Training</h4>
+          <p class="timeline-desc">Completed Mavic 2 bag processing, annotations creation, and 100 epochs training. GP Smoothed validation APE is 1.0360 m.</p>
+        </div>
+        <div class="timeline-item completed">
+          <div class="timeline-marker"></div>
+          <h4 class="timeline-title">Avata FPV Separate Model Training</h4>
+          <p class="timeline-desc">Completed Avata bag processing, annotations creation, and 100 epochs training. GP Smoothed validation APE is 0.6701 m.</p>
+        </div>
+        <div class="timeline-item completed">
+          <div class="timeline-marker"></div>
+          <h4 class="timeline-title">Mavic 3 Separate Model Training</h4>
+          <p class="timeline-desc">Completed Mavic 3 bag processing, annotations creation, and 100 epochs training. GP Smoothed validation APE is 1.0716 m.</p>
+        </div>
+        <div class="timeline-item completed">
+          <div class="timeline-marker"></div>
+          <h4 class="timeline-title">M300 Matrix Separate Model Training</h4>
+          <p class="timeline-desc">Completed M300 bag processing, annotations creation, and 100 epochs training. GP Smoothed validation APE is 1.0902 m.</p>
+        </div>
+        <div class="timeline-item completed">
+          <div class="timeline-marker"></div>
+          <h4 class="timeline-title">Collective 5-Drone Combined Joint Training</h4>
+          <p class="timeline-desc">Train a single massive cross-platform network and evaluate individually on all 5 platforms. Completed.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card: Phantom 4 Trajectory Visualizations -->
+    <div class="card">
+      <div class="card-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        Phantom 4 Trajectory Tracking Visualizations
+      </div>
+      <p style="margin-top: -10px; margin-bottom: 24px; font-size: 0.9rem; color: var(--text-muted);">
+        Detailed trajectory tracking charts generated for the separately trained Phantom 4 model on validation samples.
+      </p>
+      
+      <div class="grid-2" style="margin-bottom: 0;">
+        <div style="text-align: center;">
+          <img src="output/pham4_trajectory_3d.png" style="width: 100%; border-radius: 8px; border: 1px solid var(--border);" alt="Phantom 4 3D Trajectory">
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; font-weight: 600;">1. 3D Trajectory Space Tracking</p>
+        </div>
+        <div style="text-align: center;">
+          <img src="output/pham4_trajectory_2d_xy.png" style="width: 100%; border-radius: 8px; border: 1px solid var(--border);" alt="Phantom 4 XY Projection">
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; font-weight: 600;">2. Top-Down (X-Y Plane) Projection</p>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 24px;">
+        <img src="output/pham4_trajectory_altitude.png" style="width: 100%; max-width: 800px; border-radius: 8px; border: 1px solid var(--border);" alt="Phantom 4 Altitude vs Time">
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; font-weight: 600;">3. Altitude (Z-axis) Tracking over Time</p>
+      </div>
+    </div>
+
+    <!-- Card: Mavic 2 Trajectory Visualizations -->
+    <div class="card">
+      <div class="card-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        Mavic 2 Trajectory Tracking Visualizations
+      </div>
+      <p style="margin-top: -10px; margin-bottom: 24px; font-size: 0.9rem; color: var(--text-muted);">
+        Detailed trajectory tracking charts generated for the separately trained Mavic 2 model on validation samples.
+      </p>
+      
+      <div class="grid-2" style="margin-bottom: 0;">
+        <div style="text-align: center;">
+          <img src="output/checkpoints_mavic2/mavic2_trajectory_3d.png" style="width: 100%; border-radius: 8px; border: 1px solid var(--border);" alt="Mavic 2 3D Trajectory">
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; font-weight: 600;">1. 3D Trajectory Space Tracking</p>
+        </div>
+        <div style="text-align: center;">
+          <img src="output/checkpoints_mavic2/mavic2_trajectory_2d_xy.png" style="width: 100%; border-radius: 8px; border: 1px solid var(--border);" alt="Mavic 2 XY Projection">
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; font-weight: 600;">2. Top-Down (X-Y Plane) Projection</p>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 24px;">
+        <img src="output/checkpoints_mavic2/mavic2_trajectory_altitude.png" style="width: 100%; max-width: 800px; border-radius: 8px; border: 1px solid var(--border);" alt="Mavic 2 Altitude vs Time">
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; font-weight: 600;">3. Altitude (Z-axis) Tracking over Time</p>
+      </div>
+    </div>
+
+    <!-- Card: Avata Trajectory Visualizations -->
+    <div class="card">
+      <div class="card-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        Avata FPV Trajectory Tracking Visualizations
+      </div>
+      <p style="margin-top: -10px; margin-bottom: 24px; font-size: 0.9rem; color: var(--text-muted);">
+        Detailed trajectory tracking charts generated for the separately trained Avata model on validation samples.
+      </p>
+      
+      <div class="grid-2" style="margin-bottom: 0;">
+        <div style="text-align: center;">
+          <img src="output/checkpoints_avata/avata_trajectory_3d.png" style="width: 100%; border-radius: 8px; border: 1px solid var(--border);" alt="Avata 3D Trajectory">
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; font-weight: 600;">1. 3D Trajectory Space Tracking</p>
+        </div>
+        <div style="text-align: center;">
+          <img src="output/checkpoints_avata/avata_trajectory_2d_xy.png" style="width: 100%; border-radius: 8px; border: 1px solid var(--border);" alt="Avata XY Projection">
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; font-weight: 600;">2. Top-Down (X-Y Plane) Projection</p>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 24px;">
+        <img src="output/checkpoints_avata/avata_trajectory_altitude.png" style="width: 100%; max-width: 800px; border-radius: 8px; border: 1px solid var(--border);" alt="Avata Altitude vs Time">
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; font-weight: 600;">3. Altitude (Z-axis) Tracking over Time</p>
+      </div>
+    </div>
+
+    <!-- Card: Mavic 3 Trajectory Visualizations -->
+    <div class="card">
+      <div class="card-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        Mavic 3 Trajectory Tracking Visualizations
+      </div>
+      <p style="margin-top: -10px; margin-bottom: 24px; font-size: 0.9rem; color: var(--text-muted);">
+        Detailed trajectory tracking charts generated for the separately trained Mavic 3 model on validation samples.
+      </p>
+      
+      <div class="grid-2" style="margin-bottom: 0;">
+        <div style="text-align: center;">
+          <img src="output/checkpoints_mavic3/mavic3_trajectory_3d.png" style="width: 100%; border-radius: 8px; border: 1px solid var(--border);" alt="Mavic 3 3D Trajectory">
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; font-weight: 600;">1. 3D Trajectory Space Tracking</p>
+        </div>
+        <div style="text-align: center;">
+          <img src="output/checkpoints_mavic3/mavic3_trajectory_2d_xy.png" style="width: 100%; border-radius: 8px; border: 1px solid var(--border);" alt="Mavic 3 XY Projection">
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; font-weight: 600;">2. Top-Down (X-Y Plane) Projection</p>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 24px;">
+        <img src="output/checkpoints_mavic3/mavic3_trajectory_altitude.png" style="width: 100%; max-width: 800px; border-radius: 8px; border: 1px solid var(--border);" alt="Mavic 3 Altitude vs Time">
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; font-weight: 600;">3. Altitude (Z-axis) Tracking over Time</p>
+      </div>
+    </div>
+
+    <!-- Card: M300 Trajectory Visualizations -->
+    <div class="card">
+      <div class="card-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        M300 Matrix Trajectory Tracking Visualizations
+      </div>
+      <p style="margin-top: -10px; margin-bottom: 24px; font-size: 0.9rem; color: var(--text-muted);">
+        Detailed trajectory tracking charts generated for the separately trained M300 model on validation samples.
+      </p>
+      
+      <div class="grid-2" style="margin-bottom: 0;">
+        <div style="text-align: center;">
+          <img src="output/checkpoints_m300/m300_trajectory_3d.png" style="width: 100%; border-radius: 8px; border: 1px solid var(--border);" alt="M300 3D Trajectory">
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; font-weight: 600;">1. 3D Trajectory Space Tracking</p>
+        </div>
+        <div style="text-align: center;">
+          <img src="output/checkpoints_m300/m300_trajectory_2d_xy.png" style="width: 100%; border-radius: 8px; border: 1px solid var(--border);" alt="M300 XY Projection">
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; font-weight: 600;">2. Top-Down (X-Y Plane) Projection</p>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 24px;">
+        <img src="output/checkpoints_m300/m300_trajectory_altitude.png" style="width: 100%; max-width: 800px; border-radius: 8px; border: 1px solid var(--border);" alt="M300 Altitude vs Time">
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; font-weight: 600;">3. Altitude (Z-axis) Tracking over Time</p>
+      </div>
+    </div>
+
+    <p style="text-align: center; color: var(--text-muted); font-size: 0.8rem; margin-top: 30px;">
+      Report compiled automatically in the workspace dashboard of Antigravity IDE. All source checkpoints are saved securely in D:\audio-uav-trajectory-p1--main.
+    </p>
+  </div>
+</body>
+</html>

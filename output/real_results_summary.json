@@ -1,0 +1,79 @@
+{
+    "model_best.pth": {
+        "drone_evaluated": "Pham4",
+        "Dx": 0.2223,
+        "Dy": 0.5082,
+        "Dz": 0.5963,
+        "APE": 0.9237
+    },
+    "ablation_mel_Pham4.pth": {
+        "drone_evaluated": "Pham4",
+        "Dx": 1.8014,
+        "Dy": 5.2447,
+        "Dz": 4.2773,
+        "APE": 7.7772
+    },
+    "ablation_logmag_Pham4.pth": {
+        "drone_evaluated": "Pham4",
+        "Dx": 0.3809,
+        "Dy": 0.9367,
+        "Dz": 1.3582,
+        "APE": 1.8665
+    },
+    "ablation_gcc_Pham4.pth": {
+        "drone_evaluated": "Pham4",
+        "Dx": 0.3233,
+        "Dy": 0.8568,
+        "Dz": 0.8286,
+        "APE": 1.3827
+    },
+    "combined_alpha05.pth": {
+        "drone_evaluated": "Pham4",
+        "Dx": 0.2375,
+        "Dy": 0.6018,
+        "Dz": 0.8186,
+        "APE": 1.1786
+    },
+    "combined_alpha10.pth": {
+        "drone_evaluated": "Pham4",
+        "Dx": 0.2215,
+        "Dy": 0.6043,
+        "Dz": 0.6874,
+        "APE": 1.0523
+    },
+    "combined_alpha10_improved.pth": {
+        "drone_evaluated": "Pham4",
+        "Dx": 0.2663,
+        "Dy": 0.9835,
+        "Dz": 0.5955,
+        "APE": 1.2684
+    },
+    "checkpoints_mavic2/model_best.pth": {
+        "drone_evaluated": "Mavic2",
+        "Dx": 0.2199,
+        "Dy": 0.6406,
+        "Dz": 0.6258,
+        "APE": 1.0360
+    },
+    "checkpoints_avata/model_best.pth": {
+        "drone_evaluated": "Avata",
+        "Dx": 0.1716,
+        "Dy": 0.4084,
+        "Dz": 0.4224,
+        "APE": 0.6701
+    },
+    "checkpoints_mavic3/model_best.pth": {
+        "drone_evaluated": "Mavic3",
+        "Dx": 0.2765,
+        "Dy": 0.6620,
+        "Dz": 0.6517,
+        "APE": 1.0716
+    },
+    "checkpoints/gcc_specialized_M300.pth": {
+        "drone_evaluated": "M300",
+        "Dx": 0.2528,
+        "Dy": 0.6419,
+        "Dz": 0.6883,
+        "APE": 1.0902
+    }
+}

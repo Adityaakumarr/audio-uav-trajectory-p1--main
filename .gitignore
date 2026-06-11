@@ -1,0 +1,30 @@
+# Python Cache & Notebooks
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Large Dataset Directories (WAV/NPY flight frames)
+dataset/
+datasets/
+
+# Deep Learning Weight Checkpoints
+**/*.pth
+output/*.pth
+output/model_best.pth
+output/checkpoints/
+output/checkpoints_avata/
+output/checkpoints_mavic2/
+output/checkpoints_mavic3/
+output/checkpoints_m300/
+output/checkpoints_combined/
+
+# Generated Large Visualizer HTML & Temporary Assets
+output/interactive_trajectory_3d.html
+output/pyvista_interactive_vtk.html
+output/pyvista_trajectory_desktop.png
+
+# OS specifics
+.DS_Store
+Thumbs.db
